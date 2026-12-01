@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "ESP32: Bien dich", "type": "shell", "command": "powershell", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/build.ps1"], "group": {"kind": "build", "isDefault": true}, "problemMatcher": ["$gcc"]},
+    {"label": "ESP32: Bien dich va nap COM4", "type": "shell", "command": "powershell", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/build.ps1", "-Upload", "-Port", "COM4"], "problemMatcher": ["$gcc"]},
+    {"label": "ESP32: Mo dashboard USB", "type": "shell", "command": "powershell", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/start-dashboard.ps1"], "isBackground": true, "problemMatcher": []}
+  ]
+}

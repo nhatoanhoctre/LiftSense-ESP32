@@ -1,0 +1,9 @@
+board_manager:
+  additional_urls:
+    - https://espressif.github.io/arduino-esp32/package_esp32_index.json
+directories:
+  data: C:/Users/ADMIN/AppData/Local/IoTDeviceCheck/arduino-data
+  downloads: C:/Users/ADMIN/AppData/Local/IoTDeviceCheck/downloads
+  user: C:/Users/ADMIN/AppData/Local/IoTDeviceCheck/arduino-user
+updater:
+  enable_notification: false

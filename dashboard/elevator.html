@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b37">
+<title>LiftSense · Giám sát thang máy</title>
+<link rel="stylesheet" href="/elevator.css?v=20261109-audio">
+<script src="/elevator.js?v=20261109-audio" defer></script>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-lift" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 3v18M7 10l2-2 2 2M9 8v7m4-1 2 2 2-2m-2-5v7"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1.5-3h5L16 6"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-rules" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3 6l1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0l-1 2H9l-1-2Z"/></symbol>
+<symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M11 10C5 9 6 2 10 3c3 0 4 3 3 7m1 1c1-6 8-5 7-1 0 3-3 4-7 3m-1 1c6 1 5 8 1 7-3 0-4-3-3-7m-1-1c-1 6-8 5-7 1 0-3 3-4 7-3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+</svg>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="#overview" aria-label="LiftSense tổng quan"><span class="brand-icon"><svg class="icon"><use href="#i-lift"/></svg></span><span>LiftSense<small>ELEVATOR MONITORING</small></span></a>
+<span class="nav-label">KHÔNG GIAN LÀM VIỆC</span>
+<nav aria-label="Điều hướng chính">
+<a href="#overview" class="active"><svg class="icon"><use href="#i-grid"/></svg><span>Tổng quan</span></a>
+<a href="#audio"><svg class="icon"><use href="#i-sound"/></svg><span>Âm thanh</span></a>
+<a href="#rules"><svg class="icon"><use href="#i-rules"/></svg><span>Quy tắc cảnh báo</span></a>
+<a href="#settings"><svg class="icon"><use href="#i-settings"/></svg><span>Cài đặt hệ thống</span></a>
+</nav>
+<div class="aside-bottom"><div class="unit-avatar"><svg class="icon"><use href="#i-lift"/></svg></div><div><strong>Thang máy 01</strong><small id="sidebarStatus">Đang đồng bộ dữ liệu</small></div></div>
+</aside>
+<main id="overview">
+<header class="page-header">
+<div><div class="breadcrumb">Hệ thống <span>/</span> Thang máy 01</div><h1>Giám sát thang máy</h1><p>Theo dõi khoang và trạng thái thiết bị trong thời gian thực.</p></div>
+<div class="header-right"><span id="connection" class="pill">Đang kết nối…</span><span class="clock"><svg class="icon"><use href="#i-clock"/></svg><time id="clock">—</time></span></div>
+</header>
+<div id="notice" class="notice" role="status" hidden></div>
+<section class="hero" aria-label="Giám sát trực tiếp">
+<article class="panel camera-panel">
+<div class="panel-top"><div class="section-heading"><span class="heading-icon"><svg class="icon"><use href="#i-camera"/></svg></span><div><h2>Camera trực tiếp</h2><p class="hint">Toàn cảnh khoang thang máy 01</p></div></div><span id="cameraState" class="live-badge">Chờ camera</span></div>
+<div id="cameraStage" class="camera-stage">
+<img id="camera" alt="Hình camera khoang thang máy" hidden>
+<svg id="overlay" xmlns="http://www.w3.org/2000/svg" aria-label="Khung nhận diện và vùng cửa"></svg>
+<div id="cameraEmpty"><span class="empty-camera-icon"><svg class="icon"><use href="#i-camera"/></svg></span><h3>Chưa có hình ảnh camera</h3><p>Kết nối thiết bị để bắt đầu giám sát.</p></div>
+<span class="camera-label"><span class="record-dot"></span> THANG MÁY 01</span><span id="imageTime" class="camera-time">Chưa có ảnh</span>
+</div>
+<div class="camera-footer"><div class="legend"><span><i class="blue"></i>Phía sau</span><span><i class="amber"></i>Vùng cửa</span><span><i class="green"></i>Đối chiếu mẫu</span></div><span id="analysisInfo">Đang khởi tạo nhận diện</span></div>
+<p id="recognitionMethod" class="recognition-method"></p><p id="calibrationHint" class="calibration-hint" hidden>Chọn hai góc đối diện trên ảnh, sau đó bấm Lưu hiệu chỉnh.</p>
+</article>
+<article id="occupancyCard" class="panel occupancy-card" data-status="waiting">
+<div class="panel-top"><div><span class="eyebrow">SỐ NGƯỜI TRONG KHOANG</span><h2>Sức chứa hiện tại</h2></div><span id="autoBadge" class="mini-badge">Tự động</span></div>
+<div id="countRing" class="count-ring"><div><strong id="count">—</strong><span><b>/ 5</b> người</span></div><small>Giới hạn thiết lập: 5 người</small></div>
+<div class="occupancy-status"><span id="status" class="status">Chờ nhận diện</span><p id="statusDetail">Đang chờ dữ liệu xác nhận từ camera.</p></div>
+<div class="zone-counts"><div><span>Tại cửa</span><strong id="doorCount">—</strong></div><div><span>Phía sau</span><strong id="rearCount">—</strong></div><div><span>Chỗ còn lại</span><strong id="freeCount">—</strong></div></div>
+<div class="auto-control"><button id="autoToggle" class="primary" disabled><svg class="icon"><use href="#i-pause"/></svg><span>Tạm dừng tự động</span></button><small id="stability">Đang chờ kết nối thiết bị</small></div>
+</article>
+</section>
+<section class="devices" aria-label="Trạng thái thiết bị">
+<article class="panel device"><span class="device-icon"><svg class="icon"><use href="#i-light"/></svg></span><div class="device-copy"><span class="eyebrow">CHIẾU SÁNG</span><h3>Đèn trong khoang</h3><p>Tự bật khi có người</p></div><span id="ledState" class="device-state">Chờ kết nối</span><div class="device-actions"><span>Điều khiển riêng</span><button id="lightToggle" class="manual-toggle" type="button" aria-pressed="false" disabled>Bật đèn</button></div></article>
+<article class="panel device"><span class="device-icon"><svg class="icon"><use href="#i-fan"/></svg></span><div class="device-copy"><span class="eyebrow">THÔNG GIÓ</span><h3>Quạt thang máy</h3><p>Tự tắt khi khoang trống</p></div><span id="fanState" class="device-state">Chờ kết nối</span><div class="device-actions"><span>Điều khiển riêng</span><button id="fanToggle" class="manual-toggle" type="button" aria-pressed="false" disabled>Bật quạt</button></div></article>
+<article class="panel device"><span class="device-icon"><svg class="icon"><use href="#i-sound"/></svg></span><div class="device-copy"><span class="eyebrow">THÔNG BÁO</span><h3>Loa cảnh báo</h3><p id="audioDescription">Đang chờ trạng thái loa</p></div><span id="audioState" class="device-state">Chờ kết nối</span><div class="device-actions"><span>Ba bài thông báo</span><a href="#audio" class="audio-shortcut">Điều chỉnh âm thanh</a></div></article>
+</section>
+<p id="manualHint" class="manual-hint" hidden><svg class="icon"><use href="#i-info"/></svg><span>Đèn và quạt đang ở chế độ thủ công. Chọn <b>Bật tự động</b> để điều khiển lại theo camera.</span></p>
+<section id="audio" class="panel audio-panel">
+<div class="audio-header"><div class="section-heading"><span class="heading-icon"><svg class="icon"><use href="#i-sound"/></svg></span><div><h2>Điều khiển âm thanh</h2><p class="hint">Điều chỉnh âm lượng và nghe thử thông báo.</p></div></div><button id="stopAudio" class="quiet" disabled><svg class="icon"><use href="#i-stop"/></svg>Dừng phát</button></div>
+<div class="volume-row"><label for="volume">Âm lượng loa <span><output id="volumeValue">10</output><small>/ 30</small></span></label><input id="volume" type="range" min="0" max="30" step="1" value="10" disabled><button id="applyVolume" class="secondary" disabled>Áp dụng</button></div>
+<p id="volumeMemory" class="volume-memory">Mức âm lượng được ghi nhớ sau khi áp dụng.</p>
+<div class="audio-tests">
+<button data-track="2" disabled><span class="track-id">0002</span><span class="track-copy"><strong>Dịch vào trong</strong><small>Nhắc nhường lối tại cửa</small></span><svg class="icon"><use href="#i-play"/></svg></button>
+<button data-track="1" disabled><span class="track-id">0001</span><span class="track-copy"><strong>Đủ số người</strong><small>Khoang đã đủ 5 người</small></span><svg class="icon"><use href="#i-play"/></svg></button>
+<button data-track="3" disabled><span class="track-id">0003</span><span class="track-copy"><strong>Vượt số người</strong><small>Khoang có trên 5 người</small></span><svg class="icon"><use href="#i-play"/></svg></button>
+</div><p class="audio-note">Thông báo tự động nhắc lại sau 20 giây nếu điều kiện cảnh báo vẫn còn.</p>
+</section>
+<section id="rules" class="panel rules-panel">
+<div class="panel-top"><div><span class="eyebrow">ĐIỀU KHIỂN TỰ ĐỘNG</span><h2>Quy tắc cảnh báo</h2></div><span class="hint rule-priority">Ưu tiên: vượt ngưỡng → đủ người → vùng cửa</span></div>
+<div class="rules-heading" aria-hidden="true"><span>TÌNH HUỐNG</span><span>ĐIỀU KIỆN KÍCH HOẠT</span><span>THÔNG BÁO</span></div>
+<article id="ruleDoor" class="rule"><div><span class="rule-dot amber"></span><strong>Tập trung tại cửa</strong><span class="rule-active">Đang áp dụng</span></div><p>Dưới 5 người, ít nhất 2 người tại cửa và phía sau dưới 3 người.</p><span class="rule-file">0002<svg class="icon"><use href="#i-sound"/></svg></span></article>
+<article id="ruleFull" class="rule"><div><span class="rule-dot blue"></span><strong>Đủ số người</strong><span class="rule-active">Đang áp dụng</span></div><p>Khoang có đúng 5 người.</p><span class="rule-file">0001<svg class="icon"><use href="#i-sound"/></svg></span></article>
+<article id="ruleOver" class="rule"><div><span class="rule-dot red"></span><strong>Vượt số người</strong><span class="rule-active">Đang áp dụng</span></div><p>Khoang có trên 5 người. Cảnh báo được ưu tiên cao nhất.</p><span class="rule-file">0003<svg class="icon"><use href="#i-sound"/></svg></span></article>
+</section>
+<details id="settings" class="panel settings-panel">
+<summary><span class="section-heading"><span class="heading-icon"><svg class="icon"><use href="#i-settings"/></svg></span><span><strong>Cài đặt hệ thống</strong><small>Hiệu chỉnh camera và kết nối thiết bị</small></span></span><svg class="icon disclosure-icon"><use href="#i-chevron"/></svg></summary>
+<div class="settings-grid">
+<article><h3>Hiệu chỉnh camera</h3><p class="hint">Vùng cửa nằm ở phần dưới của ảnh sau khi xoay.</p>
+<div class="reference-option"><label><input id="referenceMode" type="checkbox" checked><span>Đối chiếu ảnh in<small>Hỗ trợ nhận diện các ảnh đã lưu để trình diễn.</small></span></label><p id="referenceCount" class="hint">Đang nạp bộ ảnh tham chiếu…</p><p class="hint">Tắt để chỉ dùng nhận diện người trực tiếp.</p></div>
+<div class="form-row"><label for="rotation">Góc xoay hình</label><select id="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180" selected>180°</option><option value="270">270°</option></select></div>
+<div class="form-row range-row"><label for="confidence">Ngưỡng nhận diện <span><output id="confidenceValue">35</output>%</span></label><input id="confidence" type="range" min="15" max="85" step="1" value="35"></div>
+<div class="form-row range-row"><label for="doorSplit">Vùng cửa bắt đầu tại <span><output id="doorSplitValue">62</output>% chiều cao</span></label><input id="doorSplit" type="range" min="20" max="90" step="1" value="62"></div>
+<div class="button-row"><button id="selectCabin" class="quiet">Chọn vùng trên ảnh</button><button id="fullCabin" class="quiet">Toàn bộ ảnh</button><button id="saveConfig" class="primary">Lưu hiệu chỉnh</button></div><p id="roiText" class="hint">Vùng khoang: toàn bộ ảnh</p>
+</article>
+<article><h3>Kết nối thiết bị</h3><p id="wifiState" class="hint">Đang đọc trạng thái kết nối.</p>
+<div class="connection-form"><label for="usbPort">Cổng USB-UART</label><div><input id="usbPort" value="COM4" spellcheck="false"><button id="connectUsb" class="secondary">Kết nối USB</button></div></div>
+<div class="connection-form"><label for="wifiHost">Địa chỉ IP của ESP32</label><div><input id="wifiHost" placeholder="Tự tìm hoặc nhập địa chỉ IP" spellcheck="false"><button id="connectWifi" class="secondary">Kết nối Wi-Fi</button></div></div>
+<p class="connection-hint"><svg class="icon"><use href="#i-info"/></svg><span>Máy tính và ESP32 cần cùng mạng Wi-Fi. Giữ chương trình chạy trên máy tính khi ESP32 dùng nguồn ngoài.</span></p>
+<dl class="system-info"><div><dt>Firmware</dt><dd id="firmware">—</dd></div><div><dt>Nhận diện</dt><dd>YOLOX-s · Xử lý cục bộ</dd></div><div><dt>Thẻ âm thanh</dt><dd id="sdState">—</dd></div><div><dt>Ảnh mới nhất</dt><dd id="frameAge">—</dd></div></dl>
+</article>
+</div>
+</details>
+<details class="panel activity-panel" open>
+<summary><span class="section-heading"><span class="heading-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span><strong>Nhật ký hoạt động</strong><small>Các sự kiện gần đây của hệ thống</small></span></span><svg class="icon disclosure-icon"><use href="#i-chevron"/></svg></summary>
+<div id="logs" class="logs"><p class="logs-empty">Chưa có hoạt động được ghi nhận.</p></div>
+</details>
+<footer><span>LiftSense <b>·</b> Hệ thống giám sát thang máy</span><span>Thang máy 01 <span class="footer-dot"></span> Giám sát cục bộ</span></footer>
+</main>
+</div>
+<div id="toast" role="alert" hidden></div>
+</body>
+</html>
